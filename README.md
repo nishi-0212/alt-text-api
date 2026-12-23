@@ -1,63 +1,71 @@
-# 🖼️ VisionAlt – Accessibility-Focused Image Alt Text Generation API
+# 🖼️ VisionAlt: Accessibility-Focused Alt Text API
 
-A FastAPI-based REST service that generates accessibility-focused alt text from images using a pretrained BLIP vision-language transformer model.
+![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-red?logo=pytorch&logoColor=white)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-yellow?logo=huggingface&logoColor=white)
+![BLIP](https://img.shields.io/badge/BLIP-blueviolet)
 
-
-![Python](https://img.shields.io/badge/Python-3.9+-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?logo=fastapi)
-![PyTorch](https://img.shields.io/badge/PyTorch-DeepLearning-red?logo=pytorch)
-![Transformers](https://img.shields.io/badge/HuggingFace-Transformers-yellow?logo=huggingface)
-![Uvicorn](https://img.shields.io/badge/Uvicorn-ASGI_Server-purple)
-![REST API](https://img.shields.io/badge/API-REST-orange)
----
-
-## 🚀 Overview
-
-This project serves a pretrained BLIP (Bootstrapped Language Image Pretraining) model through a FastAPI backend. It enables image-to-text generation via HTTP requests and returns alt text descriptions in JSON format.
-
-The goal is to demonstrate model serving, REST API integration, and GenAI-based accessibility applications.
+**VisionAlt** is a REST API that generates alt text for images using a pretrained **BLIP** vision-language model, to help make web content more accessible.
 
 ---
 
-## 🏗 Architecture
+## ✨ Features
 
-Client (Swagger / Frontend)  
-→ FastAPI REST Endpoint  
-→ BLIP Vision-Language Model (PyTorch)  
-→ JSON Response  
-
----
-
-## 🛠 Tech Stack
-
-- Python
-- FastAPI
-- Uvicorn (ASGI Server)
-- PyTorch
-- Hugging Face Transformers
-- Pillow
+- **One simple endpoint**: upload an image, get alt text back as JSON
+- **Pretrained model**: `Salesforce/blip-image-captioning-base`, no training needed
+- **Tuned generation**: beam search, minimum length and a repetition penalty for fuller descriptions
+- **Automatic GPU use** when CUDA is available, otherwise CPU
+- **Interactive docs** through Swagger UI
 
 ---
 
-## 📡 API Endpoint
-
-### POST `/generate-alt-text`
-
-**Request**
-- Content-Type: multipart/form-data
-- Image file upload
-
-**Response**
-```json
-{
-  "alt_text": "Generated alt text description"
-}
+## 🧠 How It Works
 
 ```
+Image upload → FastAPI → Pillow (RGB) → BLIP (PyTorch) → {"alt_text": "..."}
+```
 
-## ▶️ Run Locally
+---
+
+## 🚀 Run Locally
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/nishi-0212/alt-text-api.git
+cd alt-text-api
+pip install -r requirements.txt python-multipart
 uvicorn app:app
 ```
+
+Open http://127.0.0.1:8000/docs to try it in the browser. The first run downloads the BLIP model.
+
+---
+
+## 🔌 API
+
+| Method | Endpoint | Body | Returns |
+|---|---|---|---|
+| `POST` | `/generate-alt-text` | `multipart/form-data` with an `image` file | `{"alt_text": "..."}` |
+
+```bash
+curl -X POST http://127.0.0.1:8000/generate-alt-text -F "image=@photo.jpg"
+```
+
+---
+
+## 🔧 Tech Stack
+
+### 🧩 Languages
+![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)
+
+### ⚙️ Backend
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Uvicorn](https://img.shields.io/badge/Uvicorn-499848)
+
+### 🧠 AI & LLMs
+![BLIP](https://img.shields.io/badge/BLIP-blueviolet)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-yellow?logo=huggingface&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-red?logo=pytorch&logoColor=white)
+
+### 🧰 Tools & Deployment
+![Pillow](https://img.shields.io/badge/Pillow-lightgrey)
